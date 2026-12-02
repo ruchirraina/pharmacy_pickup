@@ -91,22 +91,25 @@ class CartScreen extends ConsumerWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                l10n.totalPayableAtCounter,
-                                style: textTheme.bodySmall?.copyWith(
-                                  color: scheme.onSurfaceVariant,
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  l10n.totalPayableAtCounter,
+                                  style: textTheme.bodySmall?.copyWith(
+                                    color: scheme.onSurfaceVariant,
+                                  ),
                                 ),
-                              ),
-                              const SizedBox(height: 2),
-                              Text(
-                                l10n.itemsCount(itemCount),
-                                style: textTheme.labelMedium,
-                              ),
-                            ],
+                                const SizedBox(height: 2),
+                                Text(
+                                  l10n.itemsCount(itemCount),
+                                  style: textTheme.labelMedium,
+                                ),
+                              ],
+                            ),
                           ),
+                          const SizedBox(width: 12),
                           Text(
                             CurrencyFormatter.formatInr(totalInr),
                             key: const Key('cartTotalPrice'),
