@@ -65,6 +65,7 @@ class ScaffoldWithNavBar extends ConsumerWidget {
             label: l10n.navCart,
           ),
           NavigationDestination(
+            key: const Key('navTabRequests'),
             icon: Semantics(
               label: l10n.navRequests,
               child: const Icon(Icons.receipt_long_outlined),

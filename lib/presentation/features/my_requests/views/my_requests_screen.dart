@@ -20,8 +20,12 @@ class MyRequestsScreen extends ConsumerWidget {
     final requestsAsync = ref.watch(myRequestsViewModelProvider);
 
     return Scaffold(
+      key: const Key('myRequestsScreen'),
       appBar: AppBar(
-        title: Text(l10n.requestsTitle),
+        title: Text(
+          l10n.requestsTitle,
+          key: const Key('myRequestsTitle'),
+        ),
         actions: const [AppBarUtilityActions()],
       ),
       body: requestsAsync.when(
