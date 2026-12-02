@@ -1,3 +1,6 @@
+@Tags(['golden'])
+library;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pharmacy_pickup/domain/models/cart_item.dart';
