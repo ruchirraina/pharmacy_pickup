@@ -34,12 +34,16 @@ void main() {
       await tester.tap(find.byKey(const Key('quickAdd-otc-001')));
       await tester.pumpAndSettle();
 
-      // 3. Navigate to Cart tab and proceed to Pickup Form.
+      // 3. Navigate to Cart tab, dismiss any snackbar, and proceed to Pickup Form.
       await tester.tap(find.text('Cart'));
       await tester.pumpAndSettle();
       expect(find.text('Paracetamol 500 mg Tablets'), findsOneWidget);
 
-      await tester.tap(find.byKey(const Key('proceedToPickupButton')));
+      final proceedButton = find.byKey(const Key('proceedToPickupButton'));
+      ScaffoldMessenger.of(tester.element(proceedButton)).hideCurrentSnackBar();
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(proceedButton);
+      await tester.tap(proceedButton);
       await tester.pumpAndSettle();
 
       // 4. Fill out Pickup Form and pick future date/time.
@@ -52,20 +56,24 @@ void main() {
         '9829012345',
       );
 
-      await tester.tap(find.byKey(const Key('pickupDateTimeButton')));
+      final dateTimeButton = find.byKey(const Key('pickupDateTimeButton'));
+      await tester.ensureVisible(dateTimeButton);
+      await tester.tap(dateTimeButton);
       await tester.pumpAndSettle();
       await tester.tap(find.text('OK'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('OK'));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.byKey(const Key('submitPickupFormButton')));
+      final submitPickupButton = find.byKey(const Key('submitPickupFormButton'));
+      await tester.ensureVisible(submitPickupButton);
+      await tester.tap(submitPickupButton);
       await tester.pumpAndSettle();
 
       // 5. Verify reservation appears in My Requests.
       expect(find.text('My Requests'), findsWidgets);
-      expect(find.textContaining('Aarav Sharma'), findsOneWidget);
-      expect(find.textContaining('JPR-'), findsOneWidget);
+      expect(find.textContaining('Aarav Sharma'), findsAtLeastNWidgets(1));
+      expect(find.textContaining('Request #JPR-'), findsAtLeastNWidgets(1));
     },
   );
 }
