@@ -1,8 +1,151 @@
 {
   "@@locale": "en",
   "appTitle": "Jaipur Pharmacy Pickup",
-  "@appTitle": {
-    "description": "Application title"
+  "storeSubtitle": "Johari Bazar, Jaipur • OTC Counter Pickup",
+  "demoBanner": "Demo Only • No Payments • No Prescriptions",
+  "signInTitle": "Welcome Back",
+  "signInSubtitle": "Sign in to browse OTC items and reserve a quick counter pickup.",
+  "emailLabel": "Email address",
+  "emailHint": "asha@jaipur.in",
+  "emailValidationError": "Please enter a valid email address",
+  "passwordLabel": "Password",
+  "passwordHint": "6+ characters",
+  "passwordValidationError": "Password must be at least 6 characters",
+  "signInButton": "Sign In",
+  "signInDemoHint": "Demo sign-in: any valid email and 6+ character password works.",
+  "signOut": "Sign Out",
+  "signOutConfirmTitle": "Sign out?",
+  "signOutConfirmBody": "Your saved cart and pickup requests stay cached on this device.",
+  "cancel": "Cancel",
+  "navCatalogue": "Catalogue",
+  "navSearch": "Search",
+  "navCart": "Cart",
+  "navRequests": "My Requests",
+  "catalogueTitle": "OTC Catalogue",
+  "allCategories": "All",
+  "inStock": "In stock",
+  "outOfStock": "Out of stock",
+  "addToCart": "Add to Cart",
+  "addedToCart": "{productName} added to cart",
+  "@addedToCart": {
+    "placeholders": {
+      "productName": {
+        "type": "String"
+      }
+    }
   },
-  "demoBanner": "Demo Only • No Payments • OTC Items Only"
+  "viewCart": "View Cart",
+  "toggleViewMode": "Switch grid or list view",
+  "refreshCatalogue": "Refresh catalogue",
+  "loadingMessage": "Loading items...",
+  "errorGenericTitle": "Something went wrong",
+  "retry": "Retry",
+  "emptyCatalogueTitle": "No products available",
+  "emptyCatalogueSubtitle": "Pull down or tap Retry to load the pharmacy catalogue.",
+  "searchTitle": "Search Products",
+  "searchHint": "Search paracetamol, antacid, bandages...",
+  "clearSearch": "Clear search",
+  "searchPromptTitle": "Find OTC essentials",
+  "searchPromptSubtitle": "Type a product name or category to filter items available for pickup.",
+  "searchNoResultsTitle": "No matching products",
+  "searchNoResultsSubtitle": "Try another keyword such as ORS, vitamin, or cream.",
+  "searchResultsCount": "{count, plural, =1{1 item found} other{{count} items found}}",
+  "@searchResultsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "productDetailsTitle": "Product Details",
+  "packSizeLabel": "Pack size",
+  "priceLabel": "Price",
+  "quantityLabel": "Quantity",
+  "productNotFound": "Product not found",
+  "cartTitle": "Pickup Cart",
+  "emptyCartTitle": "Your pickup cart is empty",
+  "emptyCartSubtitle": "Add over-the-counter items from the catalogue to reserve them for pickup.",
+  "browseCatalogue": "Browse Catalogue",
+  "decreaseQuantity": "Decrease quantity of {productName}",
+  "@decreaseQuantity": {
+    "placeholders": {
+      "productName": {
+        "type": "String"
+      }
+    }
+  },
+  "increaseQuantity": "Increase quantity of {productName}",
+  "@increaseQuantity": {
+    "placeholders": {
+      "productName": {
+        "type": "String"
+      }
+    }
+  },
+  "removeItem": "Remove {productName}",
+  "@removeItem": {
+    "placeholders": {
+      "productName": {
+        "type": "String"
+      }
+    }
+  },
+  "totalPayableAtCounter": "Estimated total (pay at store counter)",
+  "itemsCount": "{count, plural, =1{1 item} other{{count} items}}",
+  "@itemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "proceedToPickup": "Reserve for Pickup",
+  "pickupFormTitle": "Pickup Details",
+  "pickupFormSubtitle": "Tell us who is picking up and when you will visit our Johari Bazar counter.",
+  "customerNameLabel": "Full name",
+  "customerNameHint": "e.g., Aarav Sharma",
+  "customerNameError": "Please enter your full name (at least 2 characters)",
+  "phoneLabel": "Mobile number",
+  "phoneHint": "10-digit Indian mobile number",
+  "phoneError": "Enter a valid 10-digit Indian mobile number",
+  "pickupDateTimeLabel": "Pickup date & time",
+  "choosePickupDateTime": "Choose pickup date & time",
+  "pickupDateTimeError": "Please select a future pickup date and time",
+  "orderSummaryTitle": "Reservation Summary",
+  "submitReservation": "Confirm Pickup Request",
+  "reservationSubmitted": "Pickup request {id} reserved!",
+  "@reservationSubmitted": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "requestsTitle": "My Requests",
+  "emptyRequestsTitle": "No pickup requests yet",
+  "emptyRequestsSubtitle": "Once you reserve items from your cart, your pickup slips will appear here.",
+  "reservationIdLabel": "Request #{id}",
+  "@reservationIdLabel": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "statusConfirmed": "Confirmed",
+  "statusReadyForPickup": "Ready for Pickup",
+  "pickupAtLabel": "Pickup slot",
+  "customerLabel": "Name",
+  "switchLanguage": "Switch language (EN / हिं)",
+  "languageCodeBadge": "EN",
+  "toggleTheme": "Toggle light or dark theme",
+  "productImageSemantics": "Image of {productName}",
+  "@productImageSemantics": {
+    "placeholders": {
+      "productName": {
+        "type": "String"
+      }
+    }
+  },
+  "offlineCacheNotice": "Offline cache active • Showing saved data"
 }
