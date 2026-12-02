@@ -607,6 +607,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Offline cache active • Showing saved data'**
   String get offlineCacheNotice;
+
+  /// No description provided for @refreshFailedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not refresh catalogue. Showing saved products.'**
+  String get refreshFailedMessage;
 }
 
 class _AppLocalizationsDelegate

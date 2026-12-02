@@ -19,16 +19,27 @@ class LocalDatabaseService {
   final DatabaseFactory? _databaseFactory;
   final String? _customDatabasePath;
   Database? _db;
+  Future<Database>? _openingDb;
 
   Future<Database> get database async {
     if (_db != null && _db!.isOpen) {
       return _db!;
     }
+    _openingDb ??= _openDatabase();
+    try {
+      _db = await _openingDb!;
+      return _db!;
+    } finally {
+      _openingDb = null;
+    }
+  }
+
+  Future<Database> _openDatabase() async {
     final factory = _databaseFactory ?? databaseFactory;
     final path = _customDatabasePath ??
         p.join(await factory.getDatabasesPath(), 'pharmacy_pickup.db');
 
-    _db = await factory.openDatabase(
+    return factory.openDatabase(
       path,
       options: OpenDatabaseOptions(
         version: 1,
@@ -69,7 +80,6 @@ class LocalDatabaseService {
         },
       ),
     );
-    return _db!;
   }
 
   Future<void> close() async {

@@ -75,7 +75,7 @@ class FakeProductRepository implements ProductRepository {
       : _products = products ?? sampleProducts;
 
   final List<Product> _products;
-  final bool shouldThrow;
+  bool shouldThrow;
 
   @override
   Future<List<Product>> getProducts({bool forceRefresh = false}) async {

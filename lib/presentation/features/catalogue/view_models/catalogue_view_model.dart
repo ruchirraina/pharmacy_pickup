@@ -49,13 +49,37 @@ class CatalogueViewModel extends StateNotifier<CatalogueState> {
   final ProductRepository _productRepository;
 
   Future<void> loadProducts({bool forceRefresh = false}) async {
-    state = state.copyWith(products: const AsyncValue.loading());
+    if (!state.products.hasValue) {
+      state = state.copyWith(products: const AsyncValue.loading());
+    }
     try {
       final items =
           await _productRepository.getProducts(forceRefresh: forceRefresh);
+      if (!mounted) return;
       state = state.copyWith(products: AsyncValue.data(items));
     } catch (e, st) {
-      state = state.copyWith(products: AsyncValue.error(e, st));
+      if (!mounted) return;
+      if (!state.products.hasValue) {
+        state = state.copyWith(products: AsyncValue.error(e, st));
+      }
+    }
+  }
+
+  /// Refreshes products while keeping existing cached products visible on screen.
+  ///
+  /// Returns `true` when refresh succeeds, or `false` if an error occurred.
+  Future<bool> refreshProducts() async {
+    try {
+      final items = await _productRepository.getProducts(forceRefresh: true);
+      if (!mounted) return false;
+      state = state.copyWith(products: AsyncValue.data(items));
+      return true;
+    } catch (e, st) {
+      if (!mounted) return false;
+      if (!state.products.hasValue) {
+        state = state.copyWith(products: AsyncValue.error(e, st));
+      }
+      return false;
     }
   }
 

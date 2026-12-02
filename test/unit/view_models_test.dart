@@ -50,6 +50,21 @@ void main() {
       expect(vm.state.isGridView, isFalse);
     });
 
+    test('CatalogueViewModel refreshProducts keeps cached items on error',
+        () async {
+      final repo = FakeProductRepository();
+      final vm = CatalogueViewModel(repo);
+      await vm.loadProducts();
+      expect(vm.state.filteredProducts.length, 2);
+
+      repo.shouldThrow = true;
+      final refreshed = await vm.refreshProducts();
+
+      expect(refreshed, isFalse);
+      expect(vm.state.products.hasValue, isTrue);
+      expect(vm.state.filteredProducts.length, 2);
+    });
+
     test('SearchViewModel filters by English and Hindi product names', () {
       final vm = SearchViewModel(AsyncValue.data(sampleProducts));
       expect(vm.state.results.value, isEmpty);

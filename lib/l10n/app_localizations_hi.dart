@@ -305,4 +305,8 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get offlineCacheNotice => 'ऑफ़लाइन कैश सक्रिय • सहेजा गया डेटा';
+
+  @override
+  String get refreshFailedMessage =>
+      'सूची रीफ़्रेश नहीं हो सकी। सहेजे गए उत्पाद दिखाए जा रहे हैं।';
 }

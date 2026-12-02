@@ -84,5 +84,6 @@
   "languageCodeBadge": "हिं",
   "toggleTheme": "लाइट या डार्क थीम बदलें",
   "productImageSemantics": "{productName} का चित्र",
-  "offlineCacheNotice": "ऑफ़लाइन कैश सक्रिय • सहेजा गया डेटा"
+  "offlineCacheNotice": "ऑफ़लाइन कैश सक्रिय • सहेजा गया डेटा",
+  "refreshFailedMessage": "सूची रीफ़्रेश नहीं हो सकी। सहेजे गए उत्पाद दिखाए जा रहे हैं।"
 }

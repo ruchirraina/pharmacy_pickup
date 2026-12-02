@@ -305,4 +305,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get offlineCacheNotice => 'Offline cache active • Showing saved data';
+
+  @override
+  String get refreshFailedMessage =>
+      'Could not refresh catalogue. Showing saved products.';
 }

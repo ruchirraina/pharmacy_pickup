@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pharmacy_pickup/app.dart';
+import 'package:pharmacy_pickup/data/services/local_database_service.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -10,6 +11,13 @@ void main() {
   testWidgets(
     'end-to-end pickup flow: sign in -> add product -> cart -> submit pickup -> appears in My Requests',
     (tester) async {
+      // Ensure clean starting state even if a prior manual session exists on device.
+      final localDb = LocalDatabaseService();
+      await localDb.clearSession();
+      await localDb.clearCart();
+      await localDb.setPreference('locale', 'en');
+      await localDb.close();
+
       await tester.pumpWidget(
         const ProviderScope(
           child: PharmacyPickupApp(),

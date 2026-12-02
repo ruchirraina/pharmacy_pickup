@@ -89,8 +89,18 @@ class CatalogueScreen extends ConsumerWidget {
                 final filtered = state.filteredProducts;
 
                 return RefreshIndicator(
-                  onRefresh: () => vm.loadProducts(forceRefresh: true),
+                  onRefresh: () async {
+                    final refreshed = await vm.refreshProducts();
+                    if (!refreshed && context.mounted) {
+                      ScaffoldMessenger.of(context)
+                        ..hideCurrentSnackBar()
+                        ..showSnackBar(
+                          SnackBar(content: Text(l10n.refreshFailedMessage)),
+                        );
+                    }
+                  },
                   child: CustomScrollView(
+                    physics: const AlwaysScrollableScrollPhysics(),
                     slivers: [
                       SliverToBoxAdapter(
                         child: SizedBox(
