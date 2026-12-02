@@ -54,4 +54,6 @@ key.properties
 *.jks
 local.properties
 **/local.properties
+android/build/
+
 
